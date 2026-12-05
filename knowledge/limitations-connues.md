@@ -215,3 +215,19 @@ seul appel. `force: true` reste disponible pour le document entier.
 **Contournement.** Pour un gestionnaire avec shell : `okf-review inventory <base> --full`. Pour un humain : la page de la proposition dans `okf-hub web`. Sans shell, rien d'outillé au 18/11/2026.
 
 **Pistes évoquées par le retour, non arbitrées** : un corps optionnel dans `kb_proposal_status`, un `kb_read` qui accepterait un identifiant de proposition, ou un plafond séparé pour les propositions dans `kb_search`. Aucune décision de roadmap n'est prise ici (golden rule 5).
+
+
+## Retour — une base semée depuis `bundles/` n'est jamais mise à jour quand sa source avance
+
+**Constat du 18/11/2026**, sources de la proposition : `src/okf_hub/bootstrap.py` (`deploy_one` : « Aucune base existante n'est jamais touchée » ; `--force` : DESTRUCTIF), `tests/test_bases_meta.py::test_le_guide_deploye_est_conforme_a_sa_source`, `bundles/README.md` (tableau « Qui fait autorité, une fois déployé ») (prop-2026-11-18-3a76, résolu en `accepted/`).
+
+**Ce qui se passe.** La source de vérité d'une base semée est son dossier sous `bundles/`, dans le dépôt du hub, mis à jour avec le code. La copie déployée dans `bases/` est semée une fois, au premier lancement ; `okf-bootstrap` n'installe que ce qui manque.
+
+**Observé le 18/11/2026.** La source du guide du hub décrivait la rév. 4.8 (commit `aa989d2`), alors que les sessions lisaient par MCP la copie déployée, restée en rév. 4.1. Rien ne le signalait côté MCP : seul le test `test_le_guide_deploye_est_conforme_a_sa_source` voit l'écart, et il ne tourne que sur une machine où la suite de tests est lancée. Une session a d'abord conclu, à tort, qu'il fallait rédiger la mise à jour.
+
+**Contournements, et ce qu'ils coûtent.**
+
+- `okf-bootstrap --force` réécrit la copie, mais détruit son historique git, ses propositions en attente et ses résolutions.
+- Recopier `knowledge/` à la main puis commiter dans le dépôt de la base contourne le verrou si l'opérateur oublie `okf-lock`.
+
+**Pistes évoquées par le retour, non arbitrées** : une option `--sync` d'`okf-bootstrap` qui recopie sous le verrou et refuse s'il reste des propositions en attente, ou un signalement de l'écart entre copie déployée et source dans `kb_list` ou au démarrage. Aucune décision de roadmap n'est prise ici (golden rule 5).
