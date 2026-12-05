@@ -200,3 +200,18 @@ seul appel. `force: true` reste disponible pour le document entier.
 
 
 [^rattrapage-1102]: prop-2026-11-02-42c1, résolu en `accepted/` — rattrapage de la base sur le code du hub au 02/11/2026 (0.3.1, spec rév. 4.7), sans nouveau retour d'usage : propositions en attente cherchables (rév. 4.7, `97002e2`), messages de `kb_list` et de `kb_read` corrigés (`de8b84a`), notification de l'observateur (`022e291`, 23/09), version relevée sous « Non publié » (`e9c87c3`, `97002e2`), `cites` et profil (rév. 4.5). Voir `CHANGELOG.md` et `docs/SPEC-okf-bundle-hub-v0.md` du dépôt okf-hub.
+
+
+## Retour — un gestionnaire sans shell ne lit pas le corps entier d'une proposition en attente
+
+**Constat du 18/11/2026** (rév. 4.7), session gestionnaire sans shell, reliée au poste par MCP, en préparation de revue. Source : « Constat terrain d'une session gestionnaire, préparation de revue du 2026-11-18 » (prop-2026-11-18-8169, résolu en `accepted/`). Reproductible, donc `confidence: high` (golden rule 3).
+
+- `kb_proposal_status` rend l'état et l'objet, pas le corps.
+- `kb_read` ne lit pas `proposals/pending/`.
+- `kb_search` avec `include_pending` ne montre que des extraits ; le plafond `max_results` est consommé d'abord par le corpus, si bien qu'avec une requête large les propositions sont comptées mais « non listées ». Le seul contournement trouvé est une expression régulière qui ne touche aucun document du corpus : on n'obtient alors que les lignes qui la contiennent.
+
+**Effet constaté.** Pour une proposition de type observation d'une cinquantaine de lignes, une seule section a pu être lue ; la recommandation au mainteneur est restée partielle sur le reste.
+
+**Contournement.** Pour un gestionnaire avec shell : `okf-review inventory <base> --full`. Pour un humain : la page de la proposition dans `okf-hub web`. Sans shell, rien d'outillé au 18/11/2026.
+
+**Pistes évoquées par le retour, non arbitrées** : un corps optionnel dans `kb_proposal_status`, un `kb_read` qui accepterait un identifiant de proposition, ou un plafond séparé pour les propositions dans `kb_search`. Aucune décision de roadmap n'est prise ici (golden rule 5).
