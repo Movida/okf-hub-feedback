@@ -22,7 +22,7 @@ corpus-dir: knowledge
 governance:
   rules: ./GOVERNANCE.md
   frontmatter-schema: ./schema.yaml
-  review: human
+  review: agent
 
 tools: []
 skills: []

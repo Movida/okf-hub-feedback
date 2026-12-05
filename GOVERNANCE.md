@@ -99,6 +99,14 @@ Ces règles sont contraignantes pour le gestionnaire.
    filtre est au dépôt, et pourquoi un signalement appelle une expurgation de
    l'historique avant la poussée suivante.
 
+## Revue en mode agent
+
+Décision de David du 2026-12-01 (D-2026-12-01-okf-hub-02) : cette base est revue par `okf-ranger` sans confirmation humaine, trailer `Reviewed-By: agent:<id>`. L'agent applique les golden rules ci-dessus, et seulement elles.
+
+- **Il intègre** un retour qui nomme l'outil (règle 1), décrit le comportement observé (règle 2), porte sa version ou sa date (règle 6) et ne contient aucun nom propre à une installation privée (règle 7), en ajout à `limitations-connues.md`, `roadmap.md` ou une fiche `Retour`.
+- **Il rejette**, avec le motif de la règle : aucun outil nommé, comportement observé manquant, hors périmètre (avec la base où le proposer).
+- **Il laisse en attente pour l'humain** : un retour qui porte un nom privé (règle 7 : l'expurgation est un geste humain), qui tranche une demande d'évolution (décision de roadmap), qui modifie ou retire un contenu existant, ou qui contredit la spécification du hub.
+
 ## Organisation du corpus
 
 ```
