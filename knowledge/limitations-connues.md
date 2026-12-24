@@ -24,6 +24,9 @@ verified:
   - by: claude-code/opus-5.5
     at: '2026-11-02T00:00:00Z'
     note: rattrapage sur le code du hub au 02/11 (prop-2026-11-02-42c1) — propositions en attente cherchées sur demande (rév. 4.7), notification de l'observateur corrigée (022e291), version relevée sous Non publié, avertissements de cites et lecture du profil (rév. 4.5), corps d'une proposition dans okf-hub web
+  - by: claude-code/opus-5.5
+    at: '2026-12-09T00:00:00Z'
+    note: kb_search sans aucun extrait le 01/12/2026, corrigé par 3b1a58c et f8a0523 du hub, revérifié le 09/12/2026 (prop-2026-12-01-1878)
 ---
 
 # Limitations connues
@@ -165,6 +168,8 @@ résultat masqué, et le baisser non plus. Le message de troncature le dit
 depuis le 10/09 ; il conseillait auparavant de réduire
 `max_results`.[^rattrapage-0923]
 
+**Défaut du 01/12/2026, corrigé le même jour.** Sur une base seule comme sur `"*"`, en mode keyword, avec `max_results` à 25, 8, 5 et 1, avec ou sans `include_pending`, `kb_search` n'affichait que ses compteurs, puis « [résultats tronqués, N élément(s) omis …] », N valant le nombre de résultats annoncés : aucun chemin, aucun extrait.[^prop-1878] Deux causes, corrigées par le commit `3b1a58c` du hub (01/12/2026) : des lignes touchées consécutives fusionnaient en un extrait sans limite, qui dépassait seul le plafond — un extrait fusionné ne dépasse plus 9 lignes ; et le premier résultat se comptait avec les en-têtes, si bien qu'il ne passait jamais — il se compte désormais hors en-têtes. Le commit `f8a0523` (02/12/2026) a suivi : une occurrence dans le frontmatter est signalée par le nom de son champ (« trouvé dans le frontmatter : … ») sans recopier la ligne, et une ligne d'extrait est bornée à 400 caractères. Revérifié le 09/12/2026 : `max_results` à 3 sur une base, puis à 1 sur `"*"`, rendent chemin, titre et extraits. Une installation antérieure à `3b1a58c` reproduit le défaut (voir « Pas de vérification de fraîcheur de l'installation »).
+
 **Contournement.** Router vers une seule base par les descriptions de
 `kb_list` quand c'est possible ; n'interroger plusieurs bases que si le sujet
 est vraiment à cheval ; reformuler la requête, seul levier qui change ce qui
@@ -231,3 +236,6 @@ seul appel. `force: true` reste disponible pour le document entier.
 - Recopier `knowledge/` à la main puis commiter dans le dépôt de la base contourne le verrou si l'opérateur oublie `okf-lock`.
 
 **Pistes évoquées par le retour, non arbitrées** : une option `--sync` d'`okf-bootstrap` qui recopie sous le verrou et refuse s'il reste des propositions en attente, ou un signalement de l'écart entre copie déployée et source dans `kb_list` ou au démarrage. Aucune décision de roadmap n'est prise ici (golden rule 5).
+
+
+[^prop-1878]: prop-2026-12-01-1878, résolu en `accepted/`.

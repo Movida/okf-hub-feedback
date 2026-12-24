@@ -3,6 +3,14 @@
 Historique des changements du corpus, groupé par date (convention OKF § 9), le
 plus récent en premier. Le gestionnaire y ajoute une ligne à chaque intégration.
 
+## 2026-12-09
+
+* **Limitations** : intégration de `prop-2026-12-01-1878` — `kb_search` ne
+  rendait aucun extrait le 01/12/2026 (« résultats tronqués », tout omis, même
+  avec `max_results` à 1) ; défaut corrigé par les commits `3b1a58c` (01/12) et
+  `f8a0523` (02/12) du hub, revérifié le 09/12/2026, décrit dans « `kb_search` :
+  un plafond de sortie, même sur plusieurs bases ».
+
 ## 2026-11-02
 
 * **Roadmap** et **Limitations** : rattrapage sur le code du hub au 02/11
